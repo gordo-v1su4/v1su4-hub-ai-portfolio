@@ -54,7 +54,6 @@ export const projects: Project[] = [
     cover: "/images/captures/2026-10-19/video-haven-home-v2.webp",
     imageFit: "contain",
     link: "https://www.videohaven.stream/",
-    demo: "/video/demos/video-haven.mp4",
     what: "A show-specific series breakdown bringing together the story, characters, locations, storyboards and working footage. Blood Rush is the first series, presented through Video Haven’s interactive collection.",
     flow: [{ label: "SERIES", sub: "Explore the story and visual direction" }, { label: "COLLECTION", sub: "Browse working previews and development tests" }, { label: "WORLD", sub: "Meet the characters and explore locations" }, { label: "PRODUCTION", sub: "Follow storyboards and production development" }],
     media: [
@@ -79,7 +78,6 @@ export const projects: Project[] = [
     imageFit: "contain",
     link: "https://www.linkedin.com/in/gordo-spaniolo/",
     linkLabel: "Request a demo",
-    demo: "/video/demos/review-room.mp4",
     media: ["/images/captures/2026-10-17/review-room-library-retake.jpg","/images/captures/2026-10-17/review-room-list.webp","/images/captures/2026-10-17/review-room-table.webp","/images/captures/2026-10-17/review-room-drawover.webp","/images/captures/2026-10-17/review-room-publishing.webp","/images/captures/2026-10-17/review-room-media-flow.webp","/images/captures/2026-10-17/review-room-metadata-model.webp"],
     what: "Client and studio logins, projects and folders, daily playlists, per-artist review, hover-scrub previews, comments, ratings and notifications. Used in production with studios and clients.",
     flow: [
@@ -201,7 +199,6 @@ export const projects: Project[] = [
     media: ["/images/captures/2026-10-20/trailer-feed-main.webp","/images/captures/2026-10-20/trailer-feed-comparison.webp","/images/captures/2026-10-20/trailer-feed-prompts.webp","/images/captures/2026-10-20/trailer-feed-details.webp"],
     imageFit: "contain",
     link: "https://trailerfeed.video",
-    demo: "/video/demos/trailer-feed.mp4",
     what: "A video portfolio for importing anything from first-draft ideas to finished projects, watching versions, comparing takes, and keeping prompts and model metadata alongside the videos. Prompts and sources are kept as a reference library.",
     rationale: "I wanted the finished video and the story of how it was made to live in the same place.",
     flow: [
