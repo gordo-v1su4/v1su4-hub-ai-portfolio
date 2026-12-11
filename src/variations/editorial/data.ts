@@ -6,6 +6,7 @@ export interface Entry {
   rationale: string;
   image: string; imageFit?: 'cover' | 'contain'; status: string; statusNote?: string; year: string;
   previewImage?: string;
+  demo?: string;
   role: string; stack: string[]; flow: {label: string; sub: string}[];
   stackGroups?: {title: string; items: string[]}[];
   worlds?: { title: string; description: string }[];
@@ -16,7 +17,7 @@ const projectEntries: Entry[] = portfolioProjects().map(p => ({
   slug: p.slug, title: p.title, category: p.type, line: p.tagline,
   format: p.format,
   rationale: p.rationale,
-  summary: p.what, image: p.cover, previewImage: p.previewImage, imageFit: p.imageFit, status: p.status, statusNote: p.statusNote,
+  summary: p.what, image: p.cover, previewImage: p.previewImage, demo: p.demo, imageFit: p.imageFit, status: p.status, statusNote: p.statusNote,
   year: p.year, role: p.role, stack: p.stack, stackGroups: p.stackGroups, flow: p.flow, link: p.link, linkLabel: p.linkLabel,
   worlds: p.worlds,
   media: p.media ?? [], experimental: p.slug === 'frame-lab',

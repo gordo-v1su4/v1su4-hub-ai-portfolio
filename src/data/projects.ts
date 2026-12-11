@@ -20,6 +20,8 @@ export interface Project {
   // Placeholder stills from the Arena draft. Replace each with a real screenshot or capture of the project.
   cover: string;
   previewImage?: string;
+  /** Muted screen-capture demo (public/video/demos/*.mp4). Plays on the index when the project is selected or scrolled into view. */
+  demo?: string;
   imageFit?: "cover" | "contain";
   link?: string;
   linkLabel?: string;
@@ -52,6 +54,7 @@ export const projects: Project[] = [
     cover: "/images/captures/2026-10-19/video-haven-home-v2.webp",
     imageFit: "contain",
     link: "https://www.videohaven.stream/",
+    demo: "/video/demos/video-haven.mp4",
     what: "A show-specific series breakdown bringing together the story, characters, locations, storyboards and working footage. Blood Rush is the first series, presented through Video Haven’s interactive collection.",
     flow: [{ label: "SERIES", sub: "Explore the story and visual direction" }, { label: "COLLECTION", sub: "Browse working previews and development tests" }, { label: "WORLD", sub: "Meet the characters and explore locations" }, { label: "PRODUCTION", sub: "Follow storyboards and production development" }],
     media: [
@@ -197,6 +200,7 @@ export const projects: Project[] = [
     media: ["/images/captures/2026-10-20/trailer-feed-main.webp","/images/captures/2026-10-20/trailer-feed-comparison.webp","/images/captures/2026-10-20/trailer-feed-prompts.webp","/images/captures/2026-10-20/trailer-feed-details.webp"],
     imageFit: "contain",
     link: "https://trailerfeed.video",
+    demo: "/video/demos/trailer-feed.mp4",
     what: "A video portfolio for importing anything from first-draft ideas to finished projects, watching versions, comparing takes, and keeping prompts and model metadata alongside the videos. Prompts and sources are kept as a reference library.",
     rationale: "I wanted the finished video and the story of how it was made to live in the same place.",
     flow: [

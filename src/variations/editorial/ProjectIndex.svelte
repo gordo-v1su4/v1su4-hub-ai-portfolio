@@ -4,6 +4,7 @@
   import { href, type Entry } from './data';
   import Frame from './Frame.svelte';
   import StatusPill from './StatusPill.svelte';
+  import DemoVideo from './DemoVideo.svelte';
   import { gsap, D, EASE_IO, reduced, press, reveal } from './motion';
 
   let { items, experimental = false }: { items: Entry[]; experimental?: boolean } = $props();
@@ -159,6 +160,9 @@
           <img src={p.previewImage ?? p.image} alt={i === selected ? `${p.title} project preview` : ''} aria-hidden={i !== selected}
             loading={i === 0 ? 'eager' : 'lazy'} decoding="async" draggable="false"
             class="absolute inset-0 h-full w-full object-center" style:object-fit={p.slug === 'gods-gatekeepers' ? 'cover' : p.imageFit ?? "cover"} />
+          {#if p.demo}
+            <DemoVideo src={p.demo} poster={p.previewImage ?? p.image} active={i === selected} fit={p.imageFit ?? 'cover'} />
+          {/if}
           {#if p.slug === 'gods-gatekeepers'}
             <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-[28%]" style="background:linear-gradient(to top,rgba(0,0,0,.65),transparent)"></div>
           {/if}
@@ -193,6 +197,9 @@
         eager={i < 2}
         class={p.slug === 'gods-gatekeepers' ? '[&_img]:object-cover' : ''}
       />
+      {#if p.demo}
+        <div class="pointer-events-none absolute inset-0 overflow-hidden"><DemoVideo src={p.demo} poster={p.previewImage ?? p.image} fit="contain" minRatio={0.6} /></div>
+      {/if}
       {#if p.slug === 'gods-gatekeepers'}
         <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-[28%]" style="background:linear-gradient(to top,rgba(0,0,0,.65),transparent)"></div>
       {/if}
