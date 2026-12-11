@@ -14,3 +14,7 @@ dist
 
 .vercel
 .env*
+
+# Demo recorder (scripts/record-demos)
+/.demo-profile/
+/.demo-frames/

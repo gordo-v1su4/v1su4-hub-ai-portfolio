@@ -1,4 +1,8 @@
 import { labItems, portfolioProjects } from '../../data/projects';
+import recordedDemos from '../../data/demos.json';
+
+/** Real in-app recordings made by scripts/record-demos (slug → /video/demos/<slug>.mp4). */
+const demos = recordedDemos as Record<string, string>;
 
 export interface Entry {
   slug: string; title: string; category: string; line: string; summary: string;
@@ -17,7 +21,7 @@ const projectEntries: Entry[] = portfolioProjects().map(p => ({
   slug: p.slug, title: p.title, category: p.type, line: p.tagline,
   format: p.format,
   rationale: p.rationale,
-  summary: p.what, image: p.cover, previewImage: p.previewImage, demo: p.demo, imageFit: p.imageFit, status: p.status, statusNote: p.statusNote,
+  summary: p.what, image: p.cover, previewImage: p.previewImage, demo: p.demo ?? demos[p.slug], imageFit: p.imageFit, status: p.status, statusNote: p.statusNote,
   year: p.year, role: p.role, stack: p.stack, stackGroups: p.stackGroups, flow: p.flow, link: p.link, linkLabel: p.linkLabel,
   worlds: p.worlds,
   media: p.media ?? [], experimental: p.slug === 'frame-lab',
@@ -33,6 +37,7 @@ export const lab: Entry[] = [...projectEntries.filter(p => p.experimental), ...l
     ? [{title: 'Front end', items: ['SvelteKit', 'Svelte Flow', 'WebGPU']}, {title: 'Back end', items: ['Bun', 'AI SDK']}, {title: 'Production tasks', items: ['Story and production boards', 'Approved generation and take review', 'Cut trimming and publishing']}]
     : [{title: 'Front end', items: ['SvelteKit']}, {title: 'Back end', items: ['Rust', 'Convex', 'RustFS']}, {title: 'Production tasks', items: ['Song analysis and treatment', 'Story and shot planning', 'FFmpeg · media processing']}],
   flow: p.slug === 'creative-studio-pro' ? [{label: 'STORY', sub: 'Develop the brief and story beats'}, {label: 'BOARD', sub: 'Arrange beats on a production canvas'}, {label: 'TAKES', sub: 'Approve generation and review takes'}, {label: 'CUTS', sub: 'Trim, finish and publish'}] : [{label: 'SONG', sub: 'Analyze beats and song sections'}, {label: 'TREATMENT', sub: 'Develop the music-video direction'}, {label: 'STORY', sub: 'Arrange the narrative and shot plan'}, {label: 'PRODUCTION', sub: 'Prepare approved shots for generation'}],
+  demo: demos[p.slug],
   media: [], experimental: true,
 }))];
 export const all = [...work, ...lab];
