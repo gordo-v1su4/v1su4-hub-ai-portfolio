@@ -103,7 +103,7 @@
 <style>
   video { opacity: 0; transition: opacity 420ms ease-out; background: transparent; }
   video.ready { opacity: 1; }
-  .demo-chrome { opacity: 0; transition: opacity 300ms ease-out; padding: 0 12px 10px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; background: linear-gradient(to top, rgba(8, 8, 9, 0.55), transparent); padding-top: 32px; }
+  .demo-chrome { opacity: 0; transition: opacity 300ms ease-out; padding: 0 12px 22px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; background: linear-gradient(to top, rgba(8, 8, 9, 0.55), transparent); padding-top: 32px; }
   .demo-chrome.ready { opacity: 1; }
   .demo-badge { display: inline-flex; align-items: center; gap: 6px; color: rgb(212 212 216); border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(10, 10, 11, 0.72); padding: 3px 8px; backdrop-filter: blur(6px); }
   .demo-dot { width: 6px; height: 6px; border-radius: 999px; background: var(--color-accent, #e0302e); animation: pulse 1.6s ease-in-out infinite; }

@@ -54,10 +54,13 @@ const FOCUS: Record<string, [number, number]> = {
 };
 
 /**
- * Teaser clips, keyed by project slug. Drop a short muted MP4 (H.264, ~1080p, a few MB)
- * into public/video/ and list it here, e.g. "video-haven": "/video/video-haven.mp4".
+ * Teaser clips, keyed by project slug. They come from each project's `demo` in
+ * src/data/projects.ts (muted MP4s in public/video/demos/), so the main index and
+ * these directions always play the same walkthrough.
  */
-const VIDEOS: Record<string, string> = {};
+const VIDEOS: Record<string, string> = Object.fromEntries(
+  [...work, ...lab].filter((e) => e.demo).map((e) => [e.slug, e.demo!]),
+);
 
 const plate = (slug: string) => ({
   video: VIDEOS[slug] ? asset(VIDEOS[slug]) : undefined,
