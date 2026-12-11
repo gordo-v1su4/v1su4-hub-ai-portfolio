@@ -79,6 +79,7 @@ export const projects: Project[] = [
     imageFit: "contain",
     link: "https://www.linkedin.com/in/gordo-spaniolo/",
     linkLabel: "Request a demo",
+    demo: "/video/demos/review-room.mp4",
     media: ["/images/captures/2026-10-17/review-room-library-retake.jpg","/images/captures/2026-10-17/review-room-list.webp","/images/captures/2026-10-17/review-room-table.webp","/images/captures/2026-10-17/review-room-drawover.webp","/images/captures/2026-10-17/review-room-publishing.webp","/images/captures/2026-10-17/review-room-media-flow.webp","/images/captures/2026-10-17/review-room-metadata-model.webp"],
     what: "Client and studio logins, projects and folders, daily playlists, per-artist review, hover-scrub previews, comments, ratings and notifications. Used in production with studios and clients.",
     flow: [
