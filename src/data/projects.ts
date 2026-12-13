@@ -372,9 +372,9 @@ export const site = {
   mission: "I make visual stories, immersive experiences, and creative tools, bringing ideas to life across film, television, commercials, and interactive work.",
   description: "Gordo’s visual stories, immersive experiences, and creative tools across film, television, commercials, and interactive work.",
   about: [
-    "I’m Gordo, a creative technologist and visual artist. I like figuring out what an idea could become, then working through the details that make it feel right.",
-    "My background is in VFX for film, television, and commercials, and Houdini is still a big part of how I work. These days, that curiosity takes me into AI filmmaking, original series, immersive experiences, and building apps. Sometimes I’m making a shot or a sequence; sometimes I’m building a tool because there’s something I want to make and need a better way to get there.",
-    "I grew up performing as a singer and dancer, including two and a half years in a Broadway show. That experience still shapes how I think about timing, movement, and telling a story. There’s a whole earlier chapter there, if you ever want to ask.",
+    "I’m Gordo, a creative technologist and visual artist with a background in visual effects for film, television, and commercials.",
+    "I work in AI filmmaking, develop original series, and create immersive experiences. Houdini remains central to my work, and I build custom tools for my productions.",
+    "Before working in visual effects, I spent two and a half years performing on Broadway. My experience as a singer and dancer still shapes how I approach movement and pacing on screen.",
   ],
   archives: "My film and television background includes FX work at ILM, DNEG, MPC, and The Mill. Explore the reel and credits for that part of my work.",
   lab: "A place for ideas I’m still working out: prototypes, creative workflows, and tools taking shape through use.",
