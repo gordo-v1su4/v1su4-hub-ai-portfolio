@@ -198,8 +198,22 @@ export const caseStudies: Record<string, CaseStudy> = {
       { id: 'assets', role: 'Static delivery', name: 'Vite + responsive media', body: 'Builds the site and serves artwork/video assets with responsive image selection.', parts: ['Static build', 'Image derivatives', 'No application backend'] },
     ], connections: ['Series content → collection / characters / artwork', 'Active sleeve → holographic renderer', 'Case selection → shared player', 'Artwork selection → shared lightbox'] },
   },
+  'flora-gpu': {
+    intro: 'Each specimen has its own geometry and responds to light and motion in real time.',
+    phases: [], lanes: [],
+    architecture: {
+      kind: 'runtime', label: 'From petal to bloom',
+      intro: 'The studio changes the shape, movement and lighting of each flower in the browser.',
+      nodes: [
+        { id: 'form', role: 'Geometry', name: 'Three.js', body: 'Build each flower from curved surfaces.', parts: ['Petal shape', 'Layering', 'Bloom'] },
+        { id: 'surface', role: 'Shading', name: 'WebGPU + TSL', body: 'Shade the changing surfaces.', parts: ['Light', 'Translucency', 'Finish'], accent: true },
+        { id: 'studio', role: 'Interaction', name: 'TypeScript', body: 'Explore a specimen in real time.', parts: ['Orbit', 'Wind', 'Studio controls'] },
+      ],
+      connections: ['Studio controls → petal geometry', 'Surface shading → live WebGPU view'],
+    },
+  },
   'frame-lab': {
-    intro: 'One controlled musical workload, several playback strategies, and recorded observations of whether the requested frames arrived on time.',
+    intro: 'Compare the same sequence of cuts across playback strategies. Switch on MIDI notes or audio triggers, or rotate across decks in straight, swing and dotted time. Each run counts missed cuts and skipped ticks separately.',
     phases: ['Prepare workload', 'Compare strategies', 'Observe frames', 'Inspect results'],
     lanes: [
       { label: 'Workload', cards: [
