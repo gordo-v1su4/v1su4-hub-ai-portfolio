@@ -54,7 +54,7 @@ function layout(width: number, height: number, count: number) {
     w,
     h,
   }));
-  const maxY = Math.max(0, top + Math.ceil(count / columns) * (h + gap) + margin + 42 - height);
+  const maxY = Math.max(0, top + Math.ceil(count / columns) * (h + gap) + margin + 72 - height);
 
   // Fit the eight covers between the navigation margins on wide screens.
   // On phones, keep each one large enough to recognize and swipe between.
