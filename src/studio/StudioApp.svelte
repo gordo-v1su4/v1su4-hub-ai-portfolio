@@ -178,7 +178,7 @@
   style:--tone={preview ? preview.ink : undefined}
   style:--paper={preview ? preview.paper : undefined}
 >
-  <Room {camera} {scene} loading={intro === 'loading'} />
+  <Room {camera} {scene} loading={intro === 'loading'} theme={prefs.theme} />
   <Navigation
     home={route.home}
     about={route.about}

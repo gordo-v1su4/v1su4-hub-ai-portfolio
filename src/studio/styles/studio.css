@@ -101,19 +101,8 @@ button:focus-visible, a:focus-visible { outline: 1px solid var(--accent); outlin
 .room {
   z-index: 0;
   mix-blend-mode: difference;
-  opacity: var(--lines);
-  transition: opacity 900ms var(--ease);
+  opacity: 1;
 }
-
-[data-scene='focus'] .room { opacity: calc(var(--lines) * 2); transition-duration: 10s; }
-[data-scene='about'] .room { opacity: calc(var(--lines) * 2.15); }
-[data-scene='post'] .room {
-  background: url('/contours.webp') center / cover no-repeat;
-  opacity: calc(var(--lines) * 2.8);
-  animation: drift 32s ease-in-out infinite alternate;
-  will-change: transform;
-}
-[data-scene='post'] .room canvas { visibility: hidden; }
 
 .corner-nav { font-family: var(--font-display); text-transform: uppercase; }
 .corner-nav .edge { position: absolute; left: var(--pad); right: var(--pad); }
