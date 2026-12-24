@@ -11,6 +11,8 @@
     "record-demos": "node scripts/record-demos/record.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
     "gsap": "^3.15.0",
     "three": "0.170.0"
   },
