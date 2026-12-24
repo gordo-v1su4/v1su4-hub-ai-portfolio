@@ -1,4 +1,5 @@
 <script lang="ts">
+  import '../../lib/site-versions';
   import { tick } from 'svelte';
   import type { Route } from '../../lib/router.svelte';
   import { site, skillGroups, softwareGroups } from '../../data/projects';
@@ -55,6 +56,7 @@
   <a href="#main" onclick={(e)=>{e.preventDefault(); page?.focus();}} class="label sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:bg-zinc-100 focus:px-3 focus:py-2 focus:text-ink">Skip to content</a>
   <header class={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ${solid || open ? 'border-b border-white/8 bg-ink/72 backdrop-blur-xl supports-[backdrop-filter]:bg-ink/60' : 'border-b border-transparent'}`}>
     <div class="page-width flex h-14 items-center justify-between gap-4 sm:h-16"><a href="#/" aria-label="V1SU4 — home" onpointerdown={press} class="flex items-baseline gap-2.5"><span class="display-title text-[26px] tracking-[0.02em] text-zinc-50 sm:text-[28px]">V1SU4</span><span class="label text-zinc-500">Gordo</span></a>
+      {#if !open}<site-versions class="mr-auto" current="Editorial"></site-versions>{/if}
       <nav aria-label="Main navigation" class="hidden items-center gap-7 md:flex">{#each navigation as n (n.to)}<a href={n.to} aria-current={active === n.view ? 'page' : undefined} class={`label relative py-2 transition-colors ${active === n.view ? 'text-zinc-50' : 'text-zinc-500 hover:text-zinc-200'}`}>{n.label}<span aria-hidden="true" class={`absolute -bottom-0.5 left-0 h-px bg-accent-2 transition-all duration-200 ${active === n.view ? 'w-full' : 'w-0'}`}></span></a>{/each}<span class="label text-zinc-600">Miami / LA</span></nav>
       <button bind:this={menuButton} type="button" onclick={()=>open=!open} aria-expanded={open} aria-controls="mobile-menu" class="label flex h-11 min-w-11 items-center gap-2 rounded-[2px] border border-white/12 px-3 text-zinc-300 md:hidden">{open ? 'Close' : 'Menu'} <span aria-hidden="true">{open ? '×' : '☰'}</span></button>
     </div>

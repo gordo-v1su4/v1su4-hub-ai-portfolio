@@ -72,7 +72,7 @@ const tours: Record<string, { line?: string; views: [string, string][] }> = {
     views: [['Playback', 'frame-lab-playback'], ['Presets', 'frame-lab-redline'], ['Swing', 'frame-lab-swing'], ['Results', 'frame-lab-results']],
   },
   'creative-studio-pro': {
-    line: 'Plan scenes, review takes and cut episodes for Video Haven.',
+    line: 'Plan scenes, review takes and cut episodes for original series.',
     views: [['Workspace', 'creative-studio-workspace'], ['Shots', '/frames/creative-studio-pro.webp']],
   },
   'music-video-agent': {

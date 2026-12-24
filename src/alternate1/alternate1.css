@@ -228,6 +228,7 @@ body.paged .top { background: var(--ink); }
 @media (max-width: 760px) {
   .top { padding: 0 16px; height: 56px; }
   .top nav { gap: 16px; }
+  .top nav [data-nav="editorial"] { display:none; }
   .about-intro { margin-top: -8vh; }
   .about-strip { grid-template-columns: 1fr; }
   .about-pillars { grid-template-columns: 1fr; }
@@ -248,6 +249,9 @@ body.paged .top { background: var(--ink); }
   .next .display { font-size: calc(40px * var(--dscale)); }
 }
 
+@media (max-width: 380px) {
+  .top nav { gap: 10px; font-size: 10px; letter-spacing: .1em; }
+}
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
   *, *::before, *::after { transition-duration: .001ms !important; }

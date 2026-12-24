@@ -2,6 +2,7 @@
 // Every project is a narrow slit onto its plate, smeared the way a slit-scan camera
 // smears a single column of the image. Point at a slit (or tap it) and it opens
 // into the full frame. No WebGL: transforms only, so it runs on any phone.
+import "../../lib/site-versions";
 import "./slit.css";
 import { aboutShot, esc, links, metaLine, projects, reducedMotion, site, type Shot } from "../core/data";
 import { aboutHTML, detailHTML } from "../core/detail";
@@ -15,6 +16,7 @@ export function mount(root: HTMLElement): () => void {
   <div class="slit" data-state="loading">
     <header class="sl-top">
       <span class="sl-mark">V1SU4</span>
+      <site-versions current="Slit"></site-versions>
       <nav class="sl-nav" aria-label="Site">
         <button data-about>About</button>
         <a href="${site.contactUrl}" target="_blank" rel="noopener">Contact</a>

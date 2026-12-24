@@ -18,6 +18,7 @@ import {
   VideoTexture,
   WebGLRenderer,
 } from "three";
+import "../../lib/site-versions";
 import "./sim.css";
 import { aboutShot, esc, metaLine, projects, reducedMotion, site, type Shot } from "../core/data";
 import { aboutHTML, detailHTML } from "../core/detail";
@@ -89,6 +90,7 @@ export function mount(root: HTMLElement): () => void {
     <div class="sm-shade"></div>
     <header class="sm-top">
       <span class="sm-mark">V1SU4</span>
+      <site-versions current="Sim"></site-versions>
       <nav class="sm-nav" aria-label="Site">
         <button data-go="${ABOUT}">About</button>
         <a href="${site.contactUrl}" target="_blank" rel="noopener">Contact</a>

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import '../lib/site-versions';
   import { onMount, tick } from 'svelte';
   import { fade } from 'svelte/transition';
   import { prefersReducedMotion } from 'svelte/motion';
@@ -74,11 +75,10 @@
 <main style:--cols={cols}>
   <header>
     <a class="brand" href="#work" aria-label="V1SU4 home">V1SU4<span>.</span></a>
+    <site-versions current="Cut"></site-versions>
     <a class="archives-link" href="#archives" aria-current={route === 'archives' ? 'page' : undefined}>Archives</a>
-    <a class="about-link" href="#about" aria-current={route === 'about' ? 'page' : undefined}>
-      <img width="22" height="22" src="/gordo.png" alt="" />About
-    </a>
-    <a href={bio.contactUrl} target="_blank" rel="noopener">Contact <Icon name="arrow-up-right" size={15} /></a>
+    <a href="#about" aria-current={route === 'about' ? 'page' : undefined}>About</a>
+    <a href={bio.contactUrl} target="_blank" rel="noopener">Contact</a>
   </header>
 
   {#if info}

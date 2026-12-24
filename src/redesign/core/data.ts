@@ -62,13 +62,18 @@ const VIDEOS: Record<string, string> = Object.fromEntries(
   [...work, ...lab].filter((e) => e.demo).map((e) => [e.slug, e.demo!]),
 );
 
-const plate = (slug: string) => ({
-  video: VIDEOS[slug] ? asset(VIDEOS[slug]) : undefined,
-  plate: asset(`/images/redesign/${slug}.webp`),
-  depth: asset(`/images/redesign/${slug}-depth.jpg`),
-  thumb: asset(`/images/redesign/${slug}-thumb.webp`),
-  focus: FOCUS[slug] ?? ([0.5, 0.5] as [number, number]),
-});
+function plate(slug: string) {
+  // Flora has no separate plate set. Use the flower on black as its own
+  // foreground mask for Scope's parallax until a depth map is available.
+  const flora = slug === "flora-gpu" ? asset("/frames/flora-gpu.webp") : undefined;
+  return {
+    video: VIDEOS[slug] ? asset(VIDEOS[slug]) : undefined,
+    plate: flora ?? asset(`/images/redesign/${slug}.webp`),
+    depth: flora ?? asset(`/images/redesign/${slug}-depth.jpg`),
+    thumb: flora ?? asset(`/images/redesign/${slug}-thumb.webp`),
+    focus: FOCUS[slug] ?? ([0.5, 0.5] as [number, number]),
+  };
+}
 
 export const projects: Shot[] = [...work, ...lab].map((e) => ({
   kind: "project",

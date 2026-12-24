@@ -1,4 +1,11 @@
 @font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 700;
+  font-display: swap;
+}
+
+@font-face {
   font-family: 'Space Grotesk';
   src: url('@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2') format('woff2');
   font-weight: 300 700;
@@ -60,13 +67,14 @@ main {
   padding-bottom: var(--bottom);
 }
 .signal { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
-header { display: flex; height: var(--bar); align-items: center; gap: 24px; color: #c9ccd1; }
+header { --spacing: 24px; display: flex; height: var(--bar); align-items: center; gap: var(--spacing); color: #c9ccd1; }
+header site-versions { margin-left: calc(-1 * var(--spacing)); }
+header a:not(.brand) { font: 500 14px 'IBM Plex Sans', sans-serif; letter-spacing: -.015em; }
 header a { min-height: 40px; font-weight: 500; }
 .brand { font-size: 21px; color: white; font-weight: 750; letter-spacing: -.065em; gap: 0; }
 .brand span { color: #609aff; }
 .archives-link { margin-left: auto; }
-.about-link { gap: 8px; }
-.about-link img, .avatar { border-radius: 50%; image-rendering: pixelated; }
+.avatar { border-radius: 50%; image-rendering: pixelated; }
 .index {
   display: grid;
   grid-template-columns: repeat(var(--cols),minmax(0,1fr));
@@ -237,7 +245,8 @@ header a[aria-current], .back:hover { color: var(--accent); }
 @media (max-width: 740px) {
   main { --frame: 25vw; --caption: 67px; width: calc(100% - 28px); }
   :root { --bar: 54px; --gap: 11px; }
-  header { gap: 15px; font-size: 12px; }
+  header { --spacing: 15px; }
+  header a:not(.brand) { font-size: 13px; }
   .brand { font-size: 19px; }
   .title { font-size: 12px; padding-right: 20px; min-height: 25px; }
   .summary { font: 400 11px/1.28 Geist, sans-serif; padding-top: 2px; }
@@ -259,7 +268,7 @@ header a[aria-current], .back:hover { color: var(--accent); }
   .expanded { --art: calc(2 * var(--row) + var(--gap) - 170px); }
   .expanded:not(:has(.connections)) { --art: calc(2 * var(--row) + var(--gap) - 166px); }
   .facts { grid-template-columns: 45% 1fr; }
-  header { gap: 10px; }
+  header { --spacing: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }

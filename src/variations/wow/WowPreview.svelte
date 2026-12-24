@@ -1,4 +1,5 @@
 <script lang="ts">
+  import "../../lib/site-versions";
   import { portfolioProjects, site } from "../../data/projects";
 
   const projects = portfolioProjects();
@@ -18,6 +19,7 @@
   <header class="fixed inset-x-0 top-0 z-40 border-b border-white/10 bg-[#07090d]/70 backdrop-blur-xl">
     <div class="flex items-center justify-between px-4 py-3 md:px-10">
       <button onclick={() => go("/wow")} class="wow-display text-[1.6rem] tracking-tight" aria-label="V1SU4 wow home">V1SU4 <span class="wow-mono align-middle text-[10px] tracking-[0.2em] text-[#ffb03a]">/ wow</span></button>
+      <site-versions class="mr-auto" current="Wow"></site-versions>
       <div class="flex items-center gap-4">
         <button onclick={() => go("/")} class="wow-mono text-[11px] text-white/60 hover:text-white">← Original</button>
         <button onclick={() => go("/wow")} class="wow-mono text-[11px] hover:text-[#ffb03a]">Work</button>

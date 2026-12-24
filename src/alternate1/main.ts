@@ -1,3 +1,4 @@
+import "../lib/site-versions";
 import gsap from "gsap";
 import * as THREE from "three";
 import "./alternate1.css";

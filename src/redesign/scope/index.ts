@@ -16,6 +16,7 @@ import {
   Vector3,
   WebGLRenderer,
 } from "three";
+import "../../lib/site-versions";
 import "./scope.css";
 import { aboutShot, esc, metaLine, projects, reducedMotion, site, titleShot, type Shot } from "../core/data";
 import { aboutHTML, detailHTML } from "../core/detail";
@@ -131,6 +132,7 @@ export function mount(root: HTMLElement): () => void {
   <div class="scope" data-state="loading">
     <header class="sc-top">
       <button class="sc-mark" data-go="0" aria-label="V1SU4, back to the opening shot">V1SU4</button>
+      <site-versions current="Scope"></site-versions>
       <nav class="sc-nav" aria-label="Site">
         <button data-go="1">Work</button>
         <button data-about>About</button>
