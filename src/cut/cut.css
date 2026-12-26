@@ -60,9 +60,9 @@ img { display: block; }
 .ambient img { position: absolute; width: 100%; height: 100%; object-fit: cover; filter: blur(12vw) saturate(1.15); }
 main {
   --caption: 63px;
-  --frame: clamp(124px,(100dvh - var(--bar) - var(--bottom) - 2 * var(--gap)) / 3 - var(--caption),13vw);
-  --row: calc(var(--frame) + var(--caption));
-  width: min(93vw, 8 * var(--frame) + 3 * var(--gap));
+  /* Four 16:10 previews across, with room for three rows of captions. */
+  --frame: clamp(144px,(100dvh - var(--bar) - var(--bottom) - 2 * var(--gap)) / 3 - var(--caption),13vw);
+  width: min(93vw, 4 * 1.6 * var(--frame) + 3 * var(--gap));
   margin: auto;
   padding-bottom: var(--bottom);
 }
@@ -78,11 +78,12 @@ header a { min-height: 40px; font-weight: 500; }
 .index {
   display: grid;
   grid-template-columns: repeat(var(--cols),minmax(0,1fr));
-  grid-auto-rows: var(--row);
   grid-auto-flow: dense;
   gap: var(--gap);
 }
 article {
+  container-type: inline-size;
+  --art: 62.5cqw;
   position: relative;
   scroll-margin: 12px 0 var(--bottom);
   font-family: 'Space Grotesk', Geist, sans-serif;
@@ -94,7 +95,7 @@ article {
   display: block;
   position: relative;
   width: 100%;
-  height: var(--frame);
+  height: var(--art);
   background: #08080b;
   overflow: hidden;
   border-radius: 5px;
@@ -142,7 +143,7 @@ article {
 }
 .direct {
   position: absolute;
-  top: var(--frame);
+  top: var(--art);
   right: 0;
   width: 28px;
   justify-content: end;
@@ -151,6 +152,7 @@ article {
 }
 .tile:is(:hover,:focus-visible) .title, .direct:hover { color: var(--ink); }
 .summary {
+  min-height: calc(var(--caption) - 27px);
   color: #b0b1ba;
   font-size: 12px;
   line-height: 1.32;
@@ -158,13 +160,11 @@ article {
   pointer-events: none;
 }
 .expanded {
-  --art: calc(2 * var(--row) + var(--gap) - 148px);
+  padding-bottom: 9px;
   color: var(--ink);
   background: linear-gradient(140deg, var(--paper), color-mix(in srgb,var(--paper) 58%,#08080a));
-  container-type: inline-size;
 }
-.expanded .image { height: var(--art); border-radius: 5px 5px 0 0; touch-action: pan-y; }
-.expanded:not(:has(.connections)) { --art: calc(2 * var(--row) + var(--gap) - 128px); }
+.expanded .image { border-radius: 5px 5px 0 0; touch-action: pan-y; }
 .expanded .image img { object-fit: contain; }
 .expanded .title { font-size: 21px; padding: 12px 14px 6px; color: var(--ink); }
 .steps {
@@ -212,8 +212,7 @@ dd { margin: 0; }
   align-items: center;
   padding: 0 14px;
   gap: 4px 16px;
-  position: absolute;
-  bottom: 9px;
+  margin-top: 5px;
   font-size: 11px;
 }
 .connections button { min-height: 24px; }
@@ -239,34 +238,29 @@ header a[aria-current], .back:hover { color: var(--accent); }
 .profiles a:nth-child(3) { margin-left: auto; }
 
 @media (max-width: 1060px) {
-  main { --frame: 16.5vw; --caption: 68px; width: 94vw; }
-  .expanded { --art: calc(2 * var(--row) + var(--gap) - 155px); }
+  main { --caption: 68px; width: 90vw; }
 }
 @media (max-width: 740px) {
-  main { --frame: 25vw; --caption: 67px; width: calc(100% - 28px); }
+  main { --caption: 67px; width: calc(100% - 28px); }
   :root { --bar: 54px; --gap: 11px; }
   header { --spacing: 15px; }
   header a:not(.brand) { font-size: 13px; }
   .brand { font-size: 19px; }
   .title { font-size: 12px; padding-right: 20px; min-height: 25px; }
-  .summary { font: 400 11px/1.28 Geist, sans-serif; padding-top: 2px; }
+  .summary { min-height: calc(var(--caption) - 25px); font: 400 11px/1.28 Geist, sans-serif; padding-top: 2px; }
   .direct { width: 23px; height: 28px; }
-  .expanded { --art: calc(2 * var(--row) + var(--gap) - 153px); }
-  .expanded:not(:has(.connections)) { --art: calc(2 * var(--row) + var(--gap) - 125px); }
   .expanded .title { font-size: 17px; padding: 9px 10px 6px; }
   .facts { font-size: 11px; padding: 0 10px; gap: 8px; grid-template-columns: 42% 1fr; }
   .facts > div { padding-left: 8px; }
   dt { font-size: 9px; }
   dl { column-gap: 6px; }
-  .connections { font-size: 11px; bottom: 7px; padding-inline: 10px; gap: 0 12px; }
+  .connections { font-size: 11px; padding-inline: 10px; gap: 0 12px; }
   .info { padding-top: 5dvh; }
   .profiles { gap: 8px; }
   .profiles a[aria-label] { min-width: 34px; }
 }
 @media (max-width: 365px) {
   main { --caption: 83px; }
-  .expanded { --art: calc(2 * var(--row) + var(--gap) - 170px); }
-  .expanded:not(:has(.connections)) { --art: calc(2 * var(--row) + var(--gap) - 166px); }
   .facts { grid-template-columns: 45% 1fr; }
   header { --spacing: 10px; }
 }

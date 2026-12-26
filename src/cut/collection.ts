@@ -19,15 +19,15 @@ const colors: Record<string, [string, string]> = {
   'video-haven': ['#470811', '#e6d8da'],
   'gods-gatekeepers': ['#1e0a36', '#d8a6ff'],
   'review-room': ['#0f3834', '#a8f0e2'],
-  'trailer-feed': ['#261d0a', '#f2c94c'],
-  'flora-gpu': ['#2b0c19', '#ff83af'],
+  'trailer-feed': ['#481032', '#ffa5d8'],
+  'flora-gpu': ['#2b1808', '#ffbb62'],
   pindeck: ['#091b3e', '#7ab2ff'],
   'beatsmaxxer-pro': ['#0a2218', '#4ade80'],
-  'project-stack-structure': ['#191915', '#ff975e'],
-  'reference-library': ['#121719', '#f2c230'],
+  'project-stack-structure': ['#4b1a00', '#ffb07e'],
+  'reference-library': ['#423e0e', '#ffeb76'],
   'frame-lab': ['#210e12', '#ff848b'],
   'creative-studio-pro': ['#122831', '#b0e3f2'],
-  'music-video-agent': ['#211935', '#ccb8ff'],
+  'music-video-agent': ['#0f2a66', '#adcaff'],
 };
 
 // Lead with the product. Each sequence follows a visitor through a few real screens.

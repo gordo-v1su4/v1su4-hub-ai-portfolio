@@ -89,7 +89,7 @@ export const projects: Project[] = [
     group: "featured",
     horizontal: true,
     type: "AI Image Curation",
-    tagline: "From scattered AI images to storyboards and pitch decks.",
+    tagline: "Organize and search your AI images to storyboard and pitch your ideas.",
     role: "Design / Development",
     status: "Live",
     year: "2025",
