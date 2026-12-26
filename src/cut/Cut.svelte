@@ -16,7 +16,7 @@
   let canvas: HTMLCanvasElement;
   let signal: ReturnType<typeof createSignal>;
   let width = $state(window.innerWidth);
-  let glow = $state((work.find(item => item.slug === location.hash.slice(1)) ?? work[0]).stills[0]);
+  let glow = $state((work.find(item => item.slug === location.hash.slice(1)) ?? work[0]).poster);
   const cols = $derived(width > 1060 ? 4 : width > 740 ? 3 : 2);
   const duration = $derived(prefersReducedMotion.current ? 0 : 230);
 
@@ -44,7 +44,7 @@
       if (!fromHash) {
         history.replaceState(null, '', location.pathname + location.search + (route ? '#' + route : ''));
       }
-      glow = (project ?? work[0]).stills[0];
+      glow = (project ?? work[0]).poster;
       await tick();
       if (fromHash) window.scrollTo(0, 0);
       reveal();
@@ -117,9 +117,9 @@
           style:view-transition-name={'project-' + item.slug}
           style:grid-column={open ? Math.min(i % cols + 1, cols - 1) + ' / span 2' : undefined}
           style:grid-row={open ? Math.floor(i / cols) + 1 + ' / span 2' : undefined}>
-          <Tile {item} related={navigate} expanded={open} toggle={() => navigate(open ? '' : item.slug)}
+          <Tile {item} related={navigate} expanded={open} allowHover={!project} toggle={() => navigate(open ? '' : item.slug)}
             highlight={image => {
-              glow = item.stills[0];
+              glow = item.poster;
               signal?.play([image]);
             }} />
         </article>

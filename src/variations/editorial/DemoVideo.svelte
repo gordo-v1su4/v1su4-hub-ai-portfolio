@@ -1,84 +1,101 @@
 <script lang="ts">
-  /**
-   * Muted, looping screen-capture demo of an app.
-   * - `active` (optional): a parent decides when this demo should play (e.g. the selected project).
-   * - It also only plays while it is on screen, and never autoplays with reduced motion.
-   * The poster stays visible until the first frame is ready, so there is never a black flash.
-   */
-  let {
-    src,
-    poster,
-    active = true,
-    restart = true,
-    fit = 'cover',
-    minRatio = 0.35,
-    class: className = '',
-  }: {
+  import { prefersReducedMotion } from 'svelte/motion';
+  import { compactVideo } from '../../data/preview';
+  import { presentTexture } from '../../lib/videoTexture';
+
+  let { src, fit = 'cover', size = 'full', center = false }: {
     src: string;
-    poster?: string;
-    active?: boolean;
-    /** Start from the top each time the demo becomes active. */
-    restart?: boolean;
     fit?: 'cover' | 'contain';
-    /** How much of the demo must be on screen before it plays. */
-    minRatio?: number;
-    class?: string;
+    size?: 'full' | 'adaptive' | 'compact';
+    center?: boolean;
   } = $props();
 
-  let video = $state<HTMLVideoElement>();
-  let host = $state<HTMLDivElement>();
-  let inView = $state(false);
-  let ready = $state(false);
-  let wasActive = false;
-  const reducedMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let host: HTMLSpanElement;
+  let video: HTMLVideoElement;
+  let canvas: HTMLCanvasElement;
+  let visible = $state(false);
+  let pageVisible = $state(true);
+  let compact = $state(false);
+  let renderer = $state<'poster' | 'native' | 'webgpu'>('poster');
 
   $effect(() => {
-    if (!host) return;
-    const io = new IntersectionObserver(([entry]) => { inView = entry.isIntersecting && entry.intersectionRatio >= minRatio; }, { threshold: [0, 0.2, 0.35, 0.5, 0.6, 0.75, 1] });
-    io.observe(host);
-    return () => io.disconnect();
-  });
-
-  $effect(() => {
-    const v = video;
-    if (!v) return;
-    const shouldPlay = active && inView && !reducedMotion;
-    if (shouldPlay) {
-      if (v.preload !== 'auto') v.preload = 'auto';
-      if (restart && !wasActive) { try { v.currentTime = 0; } catch { /* not seekable yet */ } }
-      wasActive = true;
-      const attempt = v.play();
-      if (attempt) attempt.catch(() => { /* autoplay refused: poster stays */ });
-    } else {
-      v.pause();
-      if (!active) wasActive = false;
+    // On a scrolling phone index only the tile around the center plays.
+    function observe() {
+      const inset = center ? Math.max(0, innerHeight / 2 - 38) : 0;
+      const threshold = center ? 0 : 0.35;
+      const observer = new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting && entry.intersectionRatio >= threshold;
+      }, { rootMargin: `-${inset}px 0px`, threshold });
+      observer.observe(host);
+      return observer;
     }
+    let observer = observe();
+    function resize() {
+      observer.disconnect();
+      observer = observe();
+    }
+    const measure = new ResizeObserver(([entry]) => {
+      compact = entry.contentRect.width * devicePixelRatio <= 960;
+    });
+    if (size === 'adaptive') measure.observe(host);
+    const visibility = () => { pageVisible = !document.hidden; };
+    visibility();
+    if (center) window.addEventListener('resize', resize);
+    document.addEventListener('visibilitychange', visibility);
+    return () => {
+      observer.disconnect();
+      measure.disconnect();
+      window.removeEventListener('resize', resize);
+      document.removeEventListener('visibilitychange', visibility);
+    };
   });
 
+  $effect(() => {
+    if (!visible || !pageVisible || prefersReducedMotion.current) return;
+    const full = src;
+    const candidate = size === 'compact' || (size === 'adaptive' && compact) ? compactVideo(full) : full;
+    const player = video;
+    let release: (() => void) | undefined;
+    function start(url: string) {
+      player.src = url;
+      player.play().catch(() => { /* Keep the existing still if autoplay is unavailable. */ });
+    }
+    function playing() {
+      renderer = 'native';
+      release = presentTexture(player, canvas, mode => { renderer = mode; });
+    }
+    function retry() {
+      release?.();
+      renderer = 'poster';
+      if (candidate !== full) start(full);
+    }
+    // Passing the pointer over a row shouldn't start a download.
+    const timer = setTimeout(() => {
+      player.addEventListener('playing', playing, { once: true });
+      player.addEventListener('error', retry, { once: true });
+      start(candidate);
+    }, 160);
+    return () => {
+      clearTimeout(timer);
+      player.removeEventListener('playing', playing);
+      player.removeEventListener('error', retry);
+      release?.();
+      renderer = 'poster';
+      player.pause();
+      player.removeAttribute('src');
+      player.load();
+    };
+  });
 </script>
 
-<div bind:this={host} class={['demo-video absolute inset-0', className]}>
-  <video
-    bind:this={video}
-    {poster}
-    muted
-    loop
-    playsinline
-    disablepictureinpicture
-    preload="metadata"
-    aria-hidden="true"
-    tabindex="-1"
-    onplaying={() => (ready = true)}
-    class="absolute inset-0 h-full w-full select-none"
-    class:ready
-    style:object-fit={fit}
-  >
-    <source {src} type="video/mp4" />
-  </video>
-</div>
+<span bind:this={host} data-renderer={renderer} class="demo-video" class:ready={renderer !== 'poster'} aria-hidden="true">
+  <video bind:this={video} muted loop playsinline disablepictureinpicture preload="none" tabindex="-1"
+    style:object-fit={fit} style:opacity={renderer === 'native' ? 1 : 0}></video>
+  <canvas bind:this={canvas} style:object-fit={fit} style:opacity={renderer === 'webgpu' ? 1 : 0}></canvas>
+</span>
 
 <style>
-  video { opacity: 0; transition: opacity 420ms ease-out; background: transparent; }
-  video.ready { opacity: 1; }
-  @media (prefers-reduced-motion: reduce) { video { transition: none; } }
+  .demo-video, video, canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .demo-video { opacity: 0; background: #08080b; }
+  .ready { opacity: 1; transition: opacity 240ms ease-out; }
 </style>

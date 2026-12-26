@@ -30,7 +30,7 @@ export const work: Entry[] = projectEntries.filter(p => !p.experimental);
 export const lab: Entry[] = [...projectEntries.filter(p => p.experimental), ...labItems.map<Entry>(p => ({
   slug: p.slug, title: p.title, category: p.kind, line: p.tagline,
   rationale: p.rationale,
-  summary: p.body, image: p.slug === 'creative-studio-pro' ? '/images/creative-studio-workspace.png' : '/images/music-video-workspace.png',
+  summary: p.body, image: p.cover,
   imageFit: 'contain', status: p.status, year: '2026', role: 'Research / Development',
   stack: p.slug === 'creative-studio-pro' ? ['SvelteKit', 'Svelte Flow', 'AI SDK', 'Bun', 'WebGPU'] : ['SvelteKit', 'Rust', 'Convex', 'RustFS', 'FFmpeg'],
   stackGroups: p.slug === 'creative-studio-pro'
@@ -38,7 +38,7 @@ export const lab: Entry[] = [...projectEntries.filter(p => p.experimental), ...l
     : [{title: 'Front end', items: ['SvelteKit']}, {title: 'Back end', items: ['Rust', 'Convex', 'RustFS']}, {title: 'Production tasks', items: ['Song analysis and treatment', 'Story and shot planning', 'FFmpeg · media processing']}],
   flow: p.slug === 'creative-studio-pro' ? [{label: 'STORY', sub: 'Develop the brief and story beats'}, {label: 'BOARD', sub: 'Arrange beats on a production canvas'}, {label: 'TAKES', sub: 'Approve generation and review takes'}, {label: 'CUTS', sub: 'Trim, finish and publish'}] : [{label: 'SONG', sub: 'Analyze beats and song sections'}, {label: 'TREATMENT', sub: 'Develop the music-video direction'}, {label: 'STORY', sub: 'Arrange the narrative and shot plan'}, {label: 'PRODUCTION', sub: 'Prepare approved shots for generation'}],
   demo: demos[p.slug],
-  media: [], experimental: true,
+  media: p.media, experimental: true,
 }))];
 export const all = [...work, ...lab];
 export const href = (p: Entry) => `#/${p.experimental ? 'lab' : 'work'}/${p.slug}`;

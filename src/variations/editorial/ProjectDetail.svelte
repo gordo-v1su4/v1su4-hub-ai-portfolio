@@ -44,7 +44,7 @@
     <figure data-scroll-reveal class="mt-6">
       <div class="relative aspect-[16/10] overflow-hidden bg-ink-2 ring-1 ring-white/10">
         <img src={p.previewImage ?? p.image} alt="" aria-hidden="true" class="absolute inset-0 h-full w-full select-none" style:object-fit={p.imageFit ?? 'cover'} />
-        <DemoVideo src={p.demo} poster={p.previewImage ?? p.image} fit={p.imageFit ?? 'cover'} />
+        <DemoVideo src={p.demo} fit={p.imageFit ?? 'cover'} />
         <span aria-hidden="true" class="pointer-events-none absolute -bottom-px -right-px h-3 w-3 border-b border-r border-accent"></span>
       </div>
       <figcaption class="label mt-3 text-zinc-500">{p.title} — app in use</figcaption>

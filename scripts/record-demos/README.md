@@ -23,6 +23,10 @@ Keep the Chrome window alone while it records. Each take lasts about 20–30 sec
 Files land in `public/video/demos/<slug>.mp4` and are registered in `src/data/demos.json`.
 The site picks them up automatically. Commit and push to main and they go live.
 
+## Compact previews
+
+After replacing a recording or its cover still, run `bun scripts/record-demos/previews.ts` to refresh the 960 × 600 WebP posters and H.264 previews. The main index switches to the full recording when its rendered width exceeds 960 physical pixels. Cut uses the compact clip on hover and the full clip when expanded. Both layouts use native video when WebGPU is unavailable and stay on the poster with reduced motion enabled.
+
 ## Changing a take
 
 Click paths are in `flows.mjs`, one block per app. Steps wrapped in `act.optional()` are skipped

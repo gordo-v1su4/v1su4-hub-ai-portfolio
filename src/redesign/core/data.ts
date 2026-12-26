@@ -10,7 +10,7 @@ export const asset = (p: string) => BASE + p.replace(/^\//, "");
 
 /** Screen captures. The review build (VITE_PREVIEW) serves lighter copies from /images/pv. */
 export const capture = (p: string) =>
-  import.meta.env.VITE_PREVIEW
+  import.meta.env.VITE_PREVIEW && !p.startsWith("/images/captures/2026-12-25/")
     ? asset(p.replace(/^\/images\//, "/images/pv/").replace(/\.(png|jpe?g|webp)$/, ".webp"))
     : asset(p);
 
@@ -65,7 +65,7 @@ const VIDEOS: Record<string, string> = Object.fromEntries(
 function plate(slug: string) {
   // Flora has no separate plate set. Use the flower on black as its own
   // foreground mask for Scope's parallax until a depth map is available.
-  const flora = slug === "flora-gpu" ? asset("/frames/flora-gpu.webp") : undefined;
+  const flora = slug === "flora-gpu" ? asset(work.find(e => e.slug === slug)!.image) : undefined;
   return {
     video: VIDEOS[slug] ? asset(VIDEOS[slug]) : undefined,
     plate: flora ?? asset(`/images/redesign/${slug}.webp`),

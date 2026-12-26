@@ -1,9 +1,11 @@
 <script lang="ts">
   import { prefersReducedMotion } from 'svelte/motion';
   import Icon from '../studio/Icon.svelte';
+  import DemoVideo from '../variations/editorial/DemoVideo.svelte';
   import { connectionsFor, type Item } from './collection';
 
-  let { item, expanded, related, highlight, toggle }: {
+  let { item, expanded, allowHover, related, highlight, toggle }: {
+    allowHover: boolean;
     related: (slug: string) => void;
     item: Item;
     expanded: boolean;
@@ -13,8 +15,9 @@
 
   const connections = $derived(connectionsFor(item));
   let preview = $state(0);
-  let selected = $state(0);
-  const frame = $derived(expanded ? selected : preview);
+  let selected = $state(-1);
+  const canPreview = $derived(Boolean(item.demo) && !prefersReducedMotion.current);
+  const frame = $derived(expanded ? (canPreview ? selected : Math.max(0, selected)) : preview);
   let hovered = $state(false);
   let image: HTMLImageElement;
   let touchX = 0;
@@ -33,7 +36,7 @@
   }
 
   $effect(() => {
-    if (!hovered || expanded || prefersReducedMotion.current || count < 2) return;
+    if (!hovered || expanded || item.demo || prefersReducedMotion.current || count < 2) return;
     const timer = setInterval(() => preview = (preview + 1) % count, 2150);
     return () => clearInterval(timer);
   });
@@ -46,25 +49,32 @@
     const dx = touchX - e.changedTouches[0].clientX;
     if (expanded && Math.abs(dx) > 45) {
       swiped = true;
-      selected = (selected + Math.sign(dx) + count) % count;
+      const offset = canPreview ? 1 : 0;
+      const total = count + offset;
+      selected = (frame + offset + Math.sign(dx) + total) % total - offset;
     }
   }}
   onclick={() => {
     if (!swiped) {
       // The transition can fire pointerleave before the expanded layout renders.
-      if (!expanded) selected = preview;
+      if (!expanded) selected = canPreview ? -1 : preview;
       else leave();
       toggle();
     }
     swiped = false;
   }}>
   <span class="image">
-    <img class="poster" bind:this={image} src={item.stills[0]} alt="" draggable="false" />
+    <img class="poster" bind:this={image} src={expanded ? item.stills[0] : item.poster} alt="" draggable="false" />
+    {#if canPreview && item.demo && (expanded ? frame === -1 : allowHover && hovered)}
+      <DemoVideo src={item.demo} size={expanded ? 'full' : 'compact'} fit="contain" />
+    {/if}
     {#if expanded || hovered || frame !== 0}
-      {#each item.stills.slice(1) as url, i (url)}
-        <img class="scrub" class:visible={frame === i + 1} src={url} alt="" draggable="false" />
-      {/each}
-      {#if !expanded}
+      {#if expanded || !item.demo}
+        {#each item.stills.slice(1) as url, i (url)}
+          <img class="scrub" class:visible={frame === i + 1} src={url} alt="" draggable="false" />
+        {/each}
+      {/if}
+      {#if !expanded && !item.demo}
         <span class="segments" aria-hidden="true">
           <span>{item.labels[frame]}</span>
           {#each item.stills as url, i (url)}<i class:current={i === frame}></i>{/each}
@@ -77,7 +87,10 @@
 </button>
 
 {#if expanded}
-  <div class="steps" role="group" aria-label="Project stills">
+  <div class="steps" role="group" aria-label="Project previews">
+    {#if canPreview}
+      <button aria-pressed={frame === -1} onclick={() => selected = -1}>Demo</button>
+    {/if}
     {#each item.labels as label, i (label)}
       <button aria-pressed={frame === i} onclick={() => selected = i}>{label}</button>
     {/each}

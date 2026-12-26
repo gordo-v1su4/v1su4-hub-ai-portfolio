@@ -1,1 +1,13 @@
-{}
+{
+  "beatsmaxxer-pro": "/video/demos/beatsmaxxer-pro.mp4",
+  "creative-studio-pro": "/video/demos/creative-studio-pro.mp4",
+  "flora-gpu": "/video/demos/flora-gpu.mp4",
+  "frame-lab": "/video/demos/frame-lab.mp4",
+  "music-video-agent": "/video/demos/music-video-agent.mp4",
+  "pindeck": "/video/demos/pindeck.mp4",
+  "project-stack-structure": "/video/demos/project-stack-structure.mp4",
+  "reference-library": "/video/demos/reference-library.mp4",
+  "review-room": "/video/demos/review-room.mp4",
+  "trailer-feed": "/video/demos/trailer-feed.mp4",
+  "video-haven": "/video/demos/video-haven.mp4"
+}

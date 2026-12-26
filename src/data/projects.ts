@@ -1,3 +1,5 @@
+import { captureMedia } from './captures';
+
 export type ProjectStatus = "Live" | "Beta" | "In Development" | "Coming Soon" | "In Production";
 export type Group = "featured" | "more";
 
@@ -51,16 +53,11 @@ export const projects: Project[] = [
     year: "2026",
     stack: ["React", "TypeScript", "Vite", "GSAP", "Three.js"],
     stackGroups: [{ title: "Front end", items: ["React", "TypeScript", "Vite", "GSAP", "Three.js"] }, { title: "Back end", items: ["Static site · no server backend"] }, { title: "Production tasks", items: ["Series breakdown", "Interactive DVD collection", "Character auditions", "Storyboards and working previews"] }],
-    cover: "/images/captures/2026-10-19/video-haven-home-v2.webp",
+    ...captureMedia('video-haven'),
     imageFit: "contain",
     link: "https://www.videohaven.stream/",
     what: "A show-specific series breakdown bringing together the story, characters, locations, storyboards and working footage. Blood Rush is the first series, presented through Video Haven’s interactive collection.",
     flow: [{ label: "SERIES", sub: "Explore the story and visual direction" }, { label: "COLLECTION", sub: "Browse working previews and development tests" }, { label: "WORLD", sub: "Meet the characters and explore locations" }, { label: "PRODUCTION", sub: "Follow storyboards and production development" }],
-    media: [
-      "/images/captures/2026-10-19/video-haven-dvd-shelf-v2.webp",
-      "/images/captures/2026-10-19/video-haven-foil-detail-v2.webp",
-      "/images/captures/2026-10-19/video-haven-characters-v2.webp",
-    ],
   },
   {
     slug: "review-room",
@@ -74,11 +71,10 @@ export const projects: Project[] = [
     year: "2026",
     stack: ["Svelte", "Convex", "RustFS", "Trigger.dev"],
     stackGroups: [{ title: "Front end", items: ["Svelte"] }, { title: "Back end", items: ["Convex", "RustFS", "Trigger.dev"] }, { title: "Production tasks", items: ["Project media and daily playlists", "Shot review, comments and ratings", "Client notifications"] }],
-    cover: "/images/captures/2026-10-17/review-room-cover-final.jpg",
+    ...captureMedia('review-room'),
     imageFit: "contain",
     link: "https://www.linkedin.com/in/gordo-spaniolo/",
     linkLabel: "Request a demo",
-    media: ["/images/captures/2026-10-17/review-room-library-retake.jpg","/images/captures/2026-10-17/review-room-list.webp","/images/captures/2026-10-17/review-room-table.webp","/images/captures/2026-10-17/review-room-drawover.webp","/images/captures/2026-10-17/review-room-publishing.webp","/images/captures/2026-10-17/review-room-media-flow.webp","/images/captures/2026-10-17/review-room-metadata-model.webp"],
     what: "Client and studio logins, projects and folders, daily playlists, per-artist review, hover-scrub previews, comments, ratings and notifications. Used in production with studios and clients.",
     flow: [
       { label: "UPLOAD", sub: "Shots into projects" },
@@ -99,16 +95,7 @@ export const projects: Project[] = [
     year: "2025",
     stack: ["React", "Convex", "Trigger.dev", "RustFS"],
     stackGroups: [{ title: "Front end", items: ["React"] }, { title: "Back end", items: ["Convex", "Trigger.dev", "RustFS"] }, { title: "Production tasks", items: ["Image ingestion and analysis", "AI variations and lineage", "Boards, storyboards and pitch decks"] }],
-    cover: "/images/captures/2026-10-19/pindeck-gallery-detail.webp",
-    media: [
-      "/images/captures/2026-10-19/pindeck-table-palettes.webp",
-      "/images/captures/2026-10-19/pindeck-deck-composer.webp",
-      "/images/captures/2026-10-19/pindeck-storyboard.webp",
-      "/images/captures/2026-10-19/pindeck-pinterest-import.webp",
-      "/images/captures/2026-10-19/pindeck-docs.webp",
-      "/images/captures/2026-10-19/pindeck-architecture-detail.webp",
-      "/images/pindeck-workspace.png",
-    ],
+    ...captureMedia('pindeck'),
     imageFit: "contain",
     link: "https://www.pindeck.dev",
     what: "One workspace for image curation. Images come in from Discord, Pinterest or upload, get tagged and color-analyzed automatically, branch into AI variations with full lineage, and end up on curated boards, storyboards and pitch decks.",
@@ -133,16 +120,8 @@ export const projects: Project[] = [
     year: "2026",
     stack: ["SvelteKit", "WebGPU", "Essentia", "Tauri"],
     stackGroups: [{ title: "Front end", items: ["SvelteKit", "WebGPU", "Tauri desktop shell"] }, { title: "Back end", items: ["Essentia audio analysis"] }, { title: "Production tasks", items: ["Audio-reactive editing", "Shader FX rack", "Performance and export"] }],
-    cover: "/images/captures/2026-10-18/beatsmaxxer-perform-graphics-v2.webp",
+    ...captureMedia('beatsmaxxer-pro'),
     imageFit: "contain",
-    media: [
-      "/images/captures/2026-10-18/beatsmaxxer-perform-video-v2.webp",
-      "/images/captures/2026-10-18/beatsmaxxer-clip-bank-v2.webp",
-      "/images/captures/2026-10-18/beatsmaxxer-rack-detail-v2.webp",
-      "/images/captures/2026-10-18/beatsmaxxer-timing-v2.webp",
-      "/images/captures/2026-10-18/beatsmaxxer-arrangement-v2.webp",
-      "/images/captures/2026-10-18/beatsmaxxer-help-v2.webp",
-    ],
     link: "https://www.beatsmaxxing.com",
     what: "Eight clip slots, a program monitor that cuts on the beat, and 19 WebGPU shader effects. Song sections land on a timeline; ramps, stutters and jump cuts lock to the beat grid. Runs in the browser, on phones, and as a Windows app.",
     rationale: "Let the beat do the cutting. I still pick the clips, shape the look and play it live.",
@@ -164,8 +143,7 @@ export const projects: Project[] = [
     status: "Live",
     year: "2026",
     stack: ["Three.js", "WebGPU", "TSL", "TypeScript", "Vite"],
-    cover: "/images/flora-gpu.png",
-    previewImage: "/images/flora-gpu.png",
+    ...captureMedia('flora-gpu'),
     imageFit: "contain",
     link: "https://flower.v1su4.dev/",
     linkLabel: "Explore Flora",
@@ -188,10 +166,8 @@ export const projects: Project[] = [
       { title: "Back end", items: ["No server backend", "IndexedDB · browser-local results"] },
       { title: "Production tasks", items: ["FFmpeg · media preparation & recording", "Playback stress tests", "Timing, reliability and memory reports"] },
     ],
-    cover: "/images/frame-lab-redline.png",
-    previewImage: "/images/frame-lab-redline.png",
+    ...captureMedia('frame-lab'),
     imageFit: "contain",
-    media: ["/images/frame-lab-swing.png", "/images/frame-lab-playback.png", "/images/frame-lab-results.png"],
     link: "https://frame-lab-gamma.vercel.app/benchmark",
     linkLabel: "Open benchmark",
     what: "Play Redline in straight, swing or dotted time and watch how the cuts land. Fifteen presets explore MIDI triggers, stutters, speed ramps and Pulse color across ten public clips. In a separate twelve-deck desktop test, Frame Lab followed all 166 dotted-beat changes in two minutes without skipping a 24 fps tick.",
@@ -213,9 +189,7 @@ export const projects: Project[] = [
     year: "2026",
     stack: ["SvelteKit", "Python", "SQLite", "RustFS"],
     stackGroups: [{ title: "Front end", items: ["SvelteKit"] }, { title: "Back end", items: ["Python", "SQLite", "RustFS"] }, { title: "Production tasks", items: ["Finished project import", "Version playback and comparison", "Prompt and model reference library"] }],
-    cover: "/images/captures/2026-10-20/trailer-feed-home-photo-v2.png",
-    previewImage: "/images/captures/2026-10-20/trailer-feed-kick.webp",
-    media: ["/images/captures/2026-10-20/trailer-feed-main.webp","/images/captures/2026-10-20/trailer-feed-comparison.webp","/images/captures/2026-10-20/trailer-feed-prompts.webp","/images/captures/2026-10-20/trailer-feed-details.webp"],
+    ...captureMedia('trailer-feed'),
     imageFit: "contain",
     link: "https://trailerfeed.video",
     what: "A video portfolio for importing anything from first-draft ideas to finished projects, watching versions, comparing takes, and keeping prompts and model metadata alongside the videos. Prompts and sources are kept as a reference library.",
@@ -240,7 +214,7 @@ export const projects: Project[] = [
     year: "2026",
     stack: ["Next.js", "Trigger.dev", "Essentia", "ComfyUI"],
     stackGroups: [{ title: "Front end", items: ["Next.js"] }, { title: "Back end", items: ["Trigger.dev", "Essentia"] }, { title: "Production tasks", items: ["Scene detection and shot matching", "ComfyUI · AI gap generation", "Beat-aligned preview and export"] }],
-    cover: "/images/project-stack-workspace.png",
+    ...captureMedia('project-stack-structure'),
     imageFit: "contain",
     link: "https://project-stack-structure.vercel.app",
     what: "Real footage drives the edit. The song is analyzed for beats and sections, clips are scene-detected and captioned, moments are matched to the story, and AI generation fills only the gaps, using cloud models or local ComfyUI.",
@@ -340,6 +314,8 @@ export function portfolioProjects(list: readonly Project[] = projects): Project[
 
 export interface LabItem {
   slug: string;
+  cover: string;
+  media: string[];
   title: string;
   kind: string;
   tagline: string;
@@ -351,6 +327,7 @@ export interface LabItem {
 export const labItems: LabItem[] = [
   {
     slug: "creative-studio-pro",
+    ...captureMedia('creative-studio-pro'),
     title: "CREATIVE STUDIO PRO",
     kind: "AGENTIC FILM STUDIO",
     tagline: "A canvas-first studio for AI short films, commercials, and trailers.",
@@ -360,6 +337,7 @@ export const labItems: LabItem[] = [
   },
   {
     slug: "music-video-agent",
+    ...captureMedia('music-video-agent'),
     title: "MUSIC VIDEO AGENT",
     kind: "AGENTIC · LOCAL",
     tagline: "An agentic workspace for building a music video around a song.",
